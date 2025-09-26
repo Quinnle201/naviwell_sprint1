@@ -2,6 +2,19 @@
 @import './fonts.css';
 @import './buttons.css';
 
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    /* Optional: Sets a global default font/background color */
+    /* background-color: #F4F4FF; */ 
+}
+
+#app {
+    /* Ensures the Vue app container also spans full height */
+    min-height: 100vh; 
+    height: 100%;
+}
 :root {
   --primary:#5C90F1;
   --main-color: #0258BC;
