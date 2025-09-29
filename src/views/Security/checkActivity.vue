@@ -55,7 +55,6 @@ const confirmDevice = async () => {
   try {
     await authStore.trustDevice({ device, ip, recipient });
     alert("Device confirmed.");
-    router.push({ name: "home" });
   } catch {
     alert("Failed to confirm device.");
   }

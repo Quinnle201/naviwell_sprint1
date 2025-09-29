@@ -20,7 +20,7 @@
         </p>
 
         <div class="action-button-container">
-          <button @click="confirmDevice" class="action-button">
+          <button @click="checkActivity" class="action-button">
             Check Activity
           </button>
         </div>
@@ -54,9 +54,9 @@ const device = route.query.device || "Unknown Device";
 const recipient = route.query.recipient || "User";
 const supportLink = "/support";
 
-const confirmDevice = () => {
+const checkActivity = () => {
   router.push({
-    name: "reviewaccesspage",
+    name: "checkActivity",
     query: { device, recipient },
   });
 };

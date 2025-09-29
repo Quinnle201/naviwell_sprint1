@@ -39,7 +39,7 @@ import PatientProfileView from "@/views/PatientProfileView.vue";
 import PatientLabResultsView from "@/views/PatientLabResultsView.vue";
 import NotFound from "@/views/404.vue";
 import ReviewAccessView from "@/views/Security/ReviewAccessView.vue";
-import ReviewAccessPage from '@/views/Security/ReviewAccessPage.vue';
+import checkActivityView from '@/views/Security/checkActivity.vue';
 
 import MiddlewareStylesheet from "./middleware/stylesheet";
 
@@ -55,12 +55,13 @@ const router = createRouter({
       path: "/security/review-access",
       name: "ReviewAccess",
       component: ReviewAccessView,
-      meta: { physician: true, patient: true, public: true },
+      meta: { physician: true, patient: true },
     },
     {
     path: '/security/review-access-page',
-    name: 'reviewaccesspage',
-    component: ReviewAccessPage,
+    name: 'checkActivity',
+    component: checkActivityView,
+    meta: { physician: true, patient: true }
   },
     {
       path: "/login",
@@ -93,7 +94,7 @@ const router = createRouter({
       meta: { physician: true, patient: true },
       beforeEnter: (to, from) => {
         const authStore = useAuthStore();
-        if (from.name === "reviewaccesspage") return true; // allow
+        if (from.name === "checkActivity") return true; // allow
         if (authStore.user || authStore.claim != null) {
           return from;
         }
@@ -415,42 +416,29 @@ const router = createRouter({
   ],
 });
 
-// router.beforeEach(async (to) => {
+router.beforeEach(async (to) => {
 
-//   // redirect to login page if not logged in and trying to access a restricted page
-//   const publicPages = ['/login', '/set-password', '/reset-password' ];
-//   const authRequired = !publicPages.includes(to.path);
-//   const authStore = useAuthStore();
+  // redirect to login page if not logged in and trying to access a restricted page
+  const publicPages = ['/login', '/set-password', '/reset-password' ];
+  const authRequired = !publicPages.includes(to.path);
+  const authStore = useAuthStore();
 
-//   if (authRequired && !authStore.user) {
-//       authStore.returnUrl = to.fullPath;
-//       return '/login';
-//   }
+  if (authRequired && !authStore.user) {
+      authStore.returnUrl = to.fullPath;
+      return '/login';
+  }
 
-//     if (!to.meta.patient && isPatient()) {
-//       return '/';
-//     }
+    if (!to.meta.patient && isPatient()) {
+      return '/';
+    }
 
-//     if (!to.meta.physician && !isPatient()) {
-//       return '/';
-//     }
+    if (!to.meta.physician && !isPatient()) {
+      return '/';
+    }
 
-// });
+});
 
 // router.beforeEach(MiddlewareStylesheet);
 
-router.beforeEach((to, from, next) => {
-  const auth = useAuthStore();
-
-  if (to.meta.public) {
-    return next();
-  }
-
-  if (!auth.user && to.name !== "Login") {
-    return next({ name: "Login" });
-  }
-
-  next();
-});
 
 export default router;

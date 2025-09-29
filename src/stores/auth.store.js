@@ -16,33 +16,43 @@ export const useAuthStore = defineStore({
     isPatient: (state) => state.user?.profile_type?.includes("PatientProfile"),
   },
   actions: {
-    mockLogin() {
-      this.user = {
-        id: 1,
-        email: "test@patient.com",
-        profile_type: ["PhysicianProfile"],
-        profile: {
-          patient_confirmed: false, // ensures onboarding page is shown
-          questionnaireRequired: false,
-        },
-        name: "Test Patient",
-      };
-      this.claim = { AccessToken: "mock-token" }; // minimal claim
-      localStorage.setItem("user", JSON.stringify(this.user));
-      localStorage.setItem("claim", JSON.stringify(this.claim));
+mockLoginForOnboarding() {
+    this.user = {
+      id: 1,
+      email: "test@patient.com",
+      profile_type: ["PatientProfile"],
+      profile: {
+        patient_confirmed: false, // ensures onboarding page is shown
+        questionnaireRequired: false,
+      },
+      name: "Test Patient",
+    };
+    this.claim = { AccessToken: "mock-token" }; // minimal claim
+    localStorage.setItem("user", JSON.stringify(this.user));
+    localStorage.setItem("claim", JSON.stringify(this.claim));
 
-      const programmaticAccess = useProgrammaticAccesStore();
-      programmaticAccess.setAccessPage("ReviewAccess"); // allows onboarding route
-    },
-    async trustDevice({ device, ip, recipient }) {
-      console.log('Trusting device:', device, ip, recipient);
-      // Simulate API delay
-      return new Promise((res) => setTimeout(res, 500));
-    },
-    async requestResetPassword(email) {
-      console.log('Request password reset for:', email);
-      return new Promise((res) => setTimeout(res, 500));
-    },
+    const programmaticAccess = useProgrammaticAccesStore();
+    programmaticAccess.setAccessPage("onboarding"); // allows onboarding route
+  },
+
+    // mockLogin() {
+    //   this.user = {
+    //     id: 1,
+    //     email: "test@patient.com",
+    //     profile_type: ["PhysicianProfile"],
+    //     profile: {
+    //       patient_confirmed: false, // ensures onboarding page is shown
+    //       questionnaireRequired: false,
+    //     },
+    //     name: "Test Patient",
+    //   };
+    //   this.claim = { AccessToken: "mock-token" }; // minimal claim
+    //   localStorage.setItem("user", JSON.stringify(this.user));
+    //   localStorage.setItem("claim", JSON.stringify(this.claim));
+
+    //   const programmaticAccess = useProgrammaticAccesStore();
+    //   programmaticAccess.setAccessPage(""); //ReviewAccess
+    // },
     async login(email, password) {
       try {
         const response = await axiosInstance.post("/login", {

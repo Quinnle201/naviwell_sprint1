@@ -23,4 +23,4 @@ app.mount('#app')
 
 import { useAuthStore } from "@/stores/auth.store";
 const authStore = useAuthStore();
-authStore.mockLogin();
+authStore.mockLoginForOnboarding();

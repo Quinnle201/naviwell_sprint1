@@ -217,7 +217,7 @@ export default {
                 <div v-show="screen == 0" class="info-form-inner">
                     <div class="info-form-inner-item">
                         <label class="info-form-label">
-                            Date of birth
+                            Date of birth *
                             <div :class="$options.name">
                                 <date-input fieldName="profile.dob" ref="dateInput"/>
                             </div>
