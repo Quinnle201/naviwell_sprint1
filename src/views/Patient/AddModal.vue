@@ -181,6 +181,7 @@ export default {
           as: "input",
           model: "user.phone",
           rules: Yup.string().required("Phone number is required"),
+          mask: "(###) ###-####",
         },
       ],
     };
@@ -202,6 +203,7 @@ export default {
           model: "emergency_contact.phone",
           classattr: "fullw-input",
           rules: Yup.string().nullable(),
+          mask: "(###) ###-####",
         },
         {
           label: "Relation to patient",

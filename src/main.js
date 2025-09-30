@@ -11,6 +11,8 @@ import "bootstrap"
 
 import './assets/main.css'
 
+import VueTheMask from "vue-the-mask";
+
 const app = createApp(App)
 
 const pinia = createPinia()
@@ -18,9 +20,10 @@ pinia.use(({ store }) => { store.router = markRaw(router) });
 app.use(pinia)
 app.use(router)
 app.use(VueAxios, axios)
+app.use(VueTheMask)
 
 app.mount('#app')
 
 import { useAuthStore } from "@/stores/auth.store";
 const authStore = useAuthStore();
-authStore.mockLoginForOnboarding();
+authStore.mockLogin();

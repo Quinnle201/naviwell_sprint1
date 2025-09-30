@@ -179,7 +179,7 @@ export default {
                     as: 'input',
                     model: 'emergency_contact.phone',
                     classattr: 'fullw-input',
-                    rules: Yup.string().nullable()
+                    rules: Yup.string().nullable(),
                 },
                 {
                     label: 'Relationship',

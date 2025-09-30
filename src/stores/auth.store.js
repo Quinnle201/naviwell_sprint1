@@ -16,7 +16,7 @@ export const useAuthStore = defineStore({
     isPatient: (state) => state.user?.profile_type?.includes("PatientProfile"),
   },
   actions: {
-mockLoginForOnboarding() {
+mockLogin() {
     this.user = {
       id: 1,
       email: "test@patient.com",
@@ -32,7 +32,7 @@ mockLoginForOnboarding() {
     localStorage.setItem("claim", JSON.stringify(this.claim));
 
     const programmaticAccess = useProgrammaticAccesStore();
-    programmaticAccess.setAccessPage("onboarding"); // allows onboarding route
+    programmaticAccess.setAccessPage("onboarding"); // onboarding
   },
 
     // mockLogin() {
@@ -51,7 +51,7 @@ mockLoginForOnboarding() {
     //   localStorage.setItem("claim", JSON.stringify(this.claim));
 
     //   const programmaticAccess = useProgrammaticAccesStore();
-    //   programmaticAccess.setAccessPage(""); //ReviewAccess
+    //   programmaticAccess.setAccessPage("patient"); //ReviewAccess
     // },
     async login(email, password) {
       try {
