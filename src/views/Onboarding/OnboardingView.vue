@@ -329,10 +329,20 @@ export default {
                   Relationship
                   <Field type="text" name="emergency.relationship" />
                 </label>
-                <label class="info-form-item">
-                  Phone number
-                  <Field type="number" name="emergency.phone" />
-                </label>
+                <label
+              class="info-form-item"
+            >
+              Phone number
+              <Field name="emergency.phone" v-slot="{ field }">
+                <input
+                  v-bind="field"
+                  v-mask="'(###) ###-####'"
+                  placeholder="(123) 456-7890"
+                  type="tel"
+                  @input="phoneError = false"
+                />
+              </Field>
+            </label>
               </div>
             </Transition>
           </div>

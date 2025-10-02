@@ -32,7 +32,7 @@ mockLogin() {
     localStorage.setItem("claim", JSON.stringify(this.claim));
 
     const programmaticAccess = useProgrammaticAccesStore();
-    programmaticAccess.setAccessPage("onboarding"); // onboarding
+    programmaticAccess.setAccessPage(""); // onboarding
   },
 
     // mockLogin() {
